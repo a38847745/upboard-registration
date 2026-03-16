@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Registration System</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f7;
+padding:20px;
+}
+
+.container{
+background:white;
+max-width:420px;
+margin:auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+h2{
+text-align:center;
+}
+
+input,select{
+width:100%;
+padding:8px;
+margin:8px 0;
+}
+
+button{
+background:#007bff;
+color:white;
+border:none;
+padding:10px;
+width:100%;
+border-radius:5px;
+font-size:16px;
+}
+
+table{
+width:100%;
+margin-top:25px;
+border-collapse:collapse;
+background:white;
+}
+
+table,th,td{
+border:1px solid black;
+padding:8px;
+text-align:center;
+}
+
+.admin{
+background:#28a745;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration</h2>
+
+<form id="form">
+
+<input type="text" id="name" placeholder="Name" required>
+
+<input type="text" id="class" placeholder="Class" required>
+
+<select id="education">
+<option>9TH</option>
+<option>10TH</option>
+<option>11TH</option>
+</select>
+
+<select id="exam">
+<option>GK</option>
+<option>History</option>
+<option>All Subjects</option>
+</select>
+
+<input type="tel" id="mobile" placeholder="Mobile Number" required>
+
+<input type="text" id="fees" placeholder="Fees">
+
+<button type="submit">Submit</button>
+
+</form>
+
+<button class="admin" onclick="adminLogin()">Admin Panel</button>
+
+</div>
+
+<table id="dataTable" style="display:none">
+
+<tr>
+<th>Name</th>
+<th>Class</th>
+<th>Education</th>
+<th>Exam</th>
+<th>Mobile</th>
+<th>Fees</th>
+</tr>
+
+</table>
+
+<script>
+
+let form=document.getElementById("form")
+let table=document.getElementById("dataTable")
+
+let data=JSON.parse(localStorage.getItem("students"))||[]
+
+form.onsubmit=function(e){
+
+e.preventDefault()
+
+let student={
+
+name:document.getElementById("name").value,
+class:document.getElementById("class").value,
+education:document.getElementById("education").value,
+exam:document.getElementById("exam").value,
+mobile:document.getElementById("mobile").value,
+fees:document.getElementById("fees").value
+
+}
+
+data.push(student)
+
+localStorage.setItem("students",JSON.stringify(data))
+
+sendWhatsapp(student)
+
+alert("Registration Successful")
+
+form.reset()
+
+}
+
+function sendWhatsapp(student){
+
+let msg="New Registration%0A"+
+"Name: "+student.name+"%0A"+
+"Class: "+student.class+"%0A"+
+"Mobile: "+student.mobile+"%0A"+
+"Fees: "+student.fees
+
+window.open("https://wa.me/918439614408text="+msg)
+
+}
+
+function adminLogin(){
+
+let pass=prompt("Enter Admin Password")
+
+if(pass=="1234"){
+
+table.style.display="table"
+
+showData()
+
+}else{
+
+alert("Wrong Password")
+
+}
+
+}
+
+function showData(){
+
+table.innerHTML=`
+<tr>
+<th>Name</th>
+<th>Class</th>
+<th>Education</th>
+<th>Exam</th>
+<th>Mobile</th>
+<th>Fees</th>
+</tr>
+`
+
+data.forEach(d=>{
+
+table.innerHTML+=`
+<tr>
+<td>${d.name}</td>
+<td>${d.class}</td>
+<td>${d.education}</td>
+<td>${d.exam}</td>
+<td>${d.mobile}</td>
+<td>${d.fees}</td>
+</tr>
+`
+
+})
+
+}
+
+</script>
+
+</body>
+</html>
